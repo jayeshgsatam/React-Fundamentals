@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import useHouses from "../hooks/useHouses";
 import HouseRow from "./HouseRow";
+import loadingStatus from "../helpers/loadingStatus";
+import LoadingIndicator from "./LoadingIndicator";
 
 /* const houseArray = [
   {
@@ -17,21 +19,14 @@ import HouseRow from "./HouseRow";
 ]; */
 
 
+/* const HouseList = ({selectHouse}) => { */
 const HouseList = () => {
     
-    /* const [houses, setHouses] = useState(houseArray); */
+    const { houses, setHouses, loadingState } = useHouses();
 
-    const [houses, setHouses] = useState([]);
-
-    useEffect(() => {
-            const fetchHouses = async () => {
-            alert("Fetching houses from API");
-            const response = await fetch("https://localhost:50001/house");
-            const houses = await response.json();
-            setHouses(houses);
-        };
-        fetchHouses();
-    }, []);
+        if (loadingState !== loadingStatus.loaded) {
+        return <LoadingIndicator loadingState={loadingState} />;
+    }
 
     const addHouse = () => {
         
@@ -105,7 +100,10 @@ const HouseList = () => {
                 </tr>
             </thead>
             <tbody>
-                {houses.map(h => <HouseRow key = {h.id} house = {h} />)}
+                {/* {houses.map(h => <HouseRow key = {h.id} 
+                selectHouse={selectHouse} house = {h} />)} */}
+                {houses.map(h => <HouseRow key = {h.id} 
+                 house = {h} />)}
             </tbody>
         </table>
         <button onClick={addHouse} className="btn btn-primary">

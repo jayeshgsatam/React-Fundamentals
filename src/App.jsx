@@ -1,14 +1,35 @@
 import Banner from "./Components/Banner"
 import "./app.css"
-import HouseList from "./Components/HouseList"
+import HouseList from "./Components/HouseList";
+import { useState, useCallback } from "react";
+import navValues from "./navigation/navValues";
+import ComponentPicker from "./Components/ComponentPicker";
+import navigationContext from "./navigation/navigationContext";
+
+/* 
+import House from "./Components/House";
+ */
 
 function App() {
-  
+  /* const [selectedHouse, setSelectedHouse] = useState();
+
+  const setSelectedHouseWrapper = (house) => {
+    //do checks on house
+    setSelectedHouse(house);
+  }; */
+
+  const navigate = useCallback(
+    (navTo, param) => setNav({ current: navTo, param, navigate }), []
+  );
+
+  const [nav, setNav] = useState({ current: navValues.home, navigate });
   return (
-    <>
+    <navigationContext.Provider value={nav}>
       <Banner>Providing houses all over the world</Banner>
-      <HouseList />
-    </>
+      <ComponentPicker currentNavLocation={nav.current} />
+    </navigationContext.Provider>
+      /* {selectedHouse ? (<House house={selectedHouse} />)
+      : (<HouseList selectHouse={setSelectedHouseWrapper} />)} */
   )
 }
 

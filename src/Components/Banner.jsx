@@ -1,5 +1,8 @@
 import logo from "../assets/GloboLogo.png"
 import {logo as logoClass} from "./Banner.module.css"
+import { useContext } from "react";
+import navigationContext from "../navigation/navigationContext";
+import navValues from "../navigation/navValues";
 
 const subtitleStyle = {
     fontStyle: "italic",
@@ -8,10 +11,12 @@ const subtitleStyle = {
 };
 
 const Banner = ({children}) => {
+    const { navigate } = useContext(navigationContext);
     return (
         <header className="row mb-4">
             <div className="col-5">
-                <img src={logo} className={logoClass} alt="logo"></img>
+                <img src={logo} className={logoClass} alt="logo"
+                 onClick={() => navigate(navValues.home)}></img>
             </div>
             <div className="col-7 mt-5" style={subtitleStyle}>
                 {children}
