@@ -3,11 +3,14 @@ import { Activity } from "react";
 import currencyFormatter from "../helpers/currencyFormatter";
 import navigationContext from "../navigation/navigationContext";
 import { useState } from "react";
+import { useLocation } from "react-router";
 
 /* const House = ({ house }) => { */
 const House = () => {
 
-  const {param: house} = useContext(navigationContext);
+  /* const {param: house} = useContext(navigationContext); */
+  const location = useLocation();
+  const { house } = location.state;
   const [visible, setVisibility] = useState(false);
   return (
     <>
